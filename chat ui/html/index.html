@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customer Chat Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-2 sidebar p-0">
+                <div class="p-3 border-bottom">
+                    <div id="search">
+                        <input type="search" class="search" placeholder="Search conversations..." />
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <div class="refresh">
+                        <button class="btn btn-link mt-2" id="refreshBtn"><i class="fa-solid fa-rotate"></i>
+                            &nbsp;Refresh</button>
+
+                    </div>
+                </div>
+                <div class="friends">
+                    <div class="friend1" data-user-id="1" data-phone="+1 555-000-001">
+                        <div class="icon"><i class="fa-solid fa-user"></i></div>
+                        <div class="friend1-content">
+                            <div class="f-1">
+                                <h1 style="font-size: 18px; margin: 0;">test dev</h1>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="friend1" data-user-id="2" data-phone="+1 555-000-002">
+                        <div class="icon"><i class="fa-solid fa-user"></i></div>
+                        <div class="friend1-content">
+                            <div class="f-1">
+                                <h1 style="font-size: 18px;margin: 0;">Luis de la rosa</h1>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="friend1" data-user-id="3" data-phone="+1 555-123-567">
+                        <div class="icon"><i class="fa-solid fa-user"></i></div>
+                        <div class="friend1-content">
+                            <div class="f-1">
+                                <h1 style="font-size: 18px; margin: 0;">John Deo</h1>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="friend1" data-user-id="4" data-phone="+1 555-000-004">
+                        <div class="icon"><i class="fa-solid fa-user"></i></div>
+                        <div class="friend1-content">
+                            <div class="f-1">
+                                <h1 style="font-size: 18px; margin: 0;">office</h1>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <p class="fri-last">No more conversations</p>
+                </div>
+                <button class="btn btn-primary w-100 mt-2" style="padding: 5px;">+ Add New Lead</button>
+            </div>
+            <!-- Main Chat Area -->
+            <div class="col-7 d-flex flex-column">
+                <div class="p-3 border-bottom d-flex align-items-center user">
+                    <div class="header-avatar me-3"><i class="fa-solid fa-user"></i></div>
+                    <div class="header-info">
+                        <div class="chat-title">John Doe</div>
+                        <div class="chat-phone text-muted small"><i class="fa-solid fa-phone"></i>&nbsp;5551234567</div>
+                    </div>
+                    <div class="ms-auto d-flex align-items-center">
+                        <span class="status-dot bg-success" title="Online"></span>
+                    </div>
+                </div>
+                <div id="chatMessages" class="chat-messages">
+                    <div class="chat-bubble">sad</div>
+                    <div class="chat-bubble">fd</div>
+                </div>
+                <div class="p-3 border-top">
+                    <form id="messageForm" class="d-flex align-items-center" onsubmit="return false;">
+                        <i class="fa-solid fa-paperclip" id="attachIcon"
+                            style="color: rgba(0, 0, 0, 0.583); cursor:pointer;"></i>
+                        <input type="file" id="fileInput" style="display:none;" />
+                        <span id="fileName" style="margin-left:10px;color:#888;font-size:0.95em;"></span>
+                        <input id="messageInput" type="text" class="form-control me-2" style="flex: 1"
+                            placeholder="Type your message..." />
+                        <button id="sendButton" class="btn btn-primary" type="button"><i
+                                class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="col-3 info-panel">
+                <div class="info-tabs" style="background-color: #e3dede;     border-radius: 5px; padding: 15px;">
+                    <div class="tab1">
+                        <a href="#" data-target="info">Info</a>
+                    </div>
+                    <div class="tab1">
+                        <a href="#" data-target="attachments">Attachments</a>
+                    </div>
+                    <div class="tab1">
+                        <a href="#" data-target="notes">Notes</a>
+                    </div>
+
+                </div>
+
+                <!-- Panels inside info-panel: info, attachments, notes -->
+                <div class="panel panel-info">
+                    <div class="mb-4 ">
+                        <div class="section-title">
+                            <div>Customer <br>Information </div>
+                            <a href="#" id="editInfoBtn" class="float-end">Edit</a>
+                        </div>
+
+                        <div class="chat-contact p-2 mb-2">Name: <br /><small style="font-weight: bold;"><span
+                                    id="info-name">John Doe</span></small>
+                        </div>
+                        <div class="chat-contact p-2 mb-2">Phone: <br /><small style="font-weight: bold;"><span
+                                    id="info-phone">5551234567</span></small></div>
+                        <div class="chat-contact p-2 mb-2">Comments: <br /><small><span
+                                    id="info-comments"></span></small></div>
+                        <div id="info-edit-actions" style="display:none; margin-top:8px;">
+                            <button id="saveInfoBtn" class="btn btn-sm btn-primary">Save</button>
+                            <button id="cancelInfoBtn" class="btn btn-sm btn-secondary ms-2">Cancel</button>
+                        </div>
+
+                    </div>
+                    <div class="mb-5">
+                        <div class="section-title">
+                            <div>Additional <br>Information </div>
+                            <a href="#" class="float-end">Edit</a>
+                        </div>
+
+                        <div class="AI">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div class="AI-span">
+                                <span style="color: rgba(0, 0, 0, 0.479); font-size: 15px;">Children</span>
+                                <span>Not provided</span>
+                            </div>
+                        </div>
+                        <div class="AI">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div class="AI-span">
+                                <span style="color: rgba(0, 0, 0, 0.479); font-size: 15px;">Age</span>
+                                <span>Not provided</span>
+                            </div>
+                        </div>
+                        <div class="AI">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div class="AI-span">
+                                <span style="color: rgba(0, 0, 0, 0.479); font-size: 15px;">IsAbove60</span>
+                                <span>Not provided</span>
+                            </div>
+                        </div>
+                        <div class="AI">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div class="AI-span">
+                                <span style="color: rgba(0, 0, 0, 0.479); font-size: 15px;">Name</span>
+                                <span>Not provided</span>
+                            </div>
+                        </div>
+                        <div class="AI">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div class="AI-span">
+                                <span style="color: rgba(0, 0, 0, 0.479); font-size: 15px;">Email</span>
+                                <span>Not provided</span>
+                            </div>
+                        </div>
+
+                        <div class="custom-sidebar-overlay" id="customSidebar">
+                            <span class="custom-sidebar-close" id="closeSidebar">&times;</span>
+                            <h4>New Sidebar</h4>
+                            <div>This is a new sidebar opened from tab1.<br>Add your content here.</div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="panel panel-attachments" style="display:none;">
+                    <!-- attachment UI inside the sidebar -->
+                    <div style="text-align:center; padding:12px">
+                        <div class="attachment-text">
+                            <h4>UPLOAD FILES</h4>
+                            <p style="margin:0">Share documents with your team</p>
+                        </div>
+                        <div id="dropZoneSidebar" class="attachment-box" aria-label="Sidebar file drop zone"
+                            style="margin-top:12px;">
+                            <i class="fa-solid fa-cloud-arrow-up" style="font-size:22px;color:#2b66d6;"></i>
+                            <p style="margin:8px 0 4px 0;">Drag & Drop files here</p>
+                            <span style="display:block; margin-bottom:8px;">OR</span>
+                            <button id="browseBtnSidebar" type="button" class="btn btn-outline-primary btn-sm">Browse
+                                Files</button>
+                            <input id="attachmentInputSidebar" type="file" multiple style="display:none;" />
+                            <div id="selectedFilesSidebar" aria-live="polite" style="margin-top:8px; text-align:left;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-notes" style="display:none; padding:12px;">
+                    <div class="section-title">
+                        <div>Notes</div>
+                    </div>
+                    <div><small>No notes yet.</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="globalAttachment" class="attachment" style="text-align: center; display: none;">
+        <div class="attachment-text">
+            <h2>UPLOAD FILES</h2>
+            <p>Upload documents you want to share <span>with your team.</span></p>
+        </div>
+
+        <div id="dropZone" class="attachment-box" aria-label="File drop zone">
+            <i class="fa-solid fa-cloud-arrow-up" style="font-size:28px;color:#2b66d6;"></i>
+            <p style="margin:8px 0 4px 0;">Drag & Drop your files here</p>
+            <span style="display:block; margin-bottom:8px;">OR</span>
+            <button id="browseBtn" type="button" class="btn btn-outline-primary btn-sm">Browse Files</button>
+            <input id="attachmentInput" type="file" multiple style="display:none;" />
+            <div id="selectedFiles" aria-live="polite"></div>
+        </div>
+
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
